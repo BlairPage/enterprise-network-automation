@@ -1,0 +1,14 @@
+- name: 'juniper: show configuration | display set'
+  hosts: juniper
+  gather_facts: false
+  serial: 1
+  tasks:
+  - name: Collect operational output
+    junipernetworks.junos.junos_command:
+      commands:
+      - show configuration | display set
+    register: result
+    changed_when: false
+  - name: Report collection status without exposing configuration
+    ansible.builtin.debug:
+      msg: Collection completed for {{ inventory_hostname }}

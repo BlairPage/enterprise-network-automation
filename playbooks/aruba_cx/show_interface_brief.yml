@@ -1,0 +1,14 @@
+- name: 'aruba_cx: show interface brief'
+  hosts: aruba_cx
+  gather_facts: false
+  serial: 1
+  tasks:
+  - name: Collect operational output
+    arubanetworks.aoscx.aoscx_command:
+      commands:
+      - show interface brief
+    register: result
+    changed_when: false
+  - name: Report collection status without exposing configuration
+    ansible.builtin.debug:
+      msg: Collection completed for {{ inventory_hostname }}

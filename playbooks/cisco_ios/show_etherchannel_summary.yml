@@ -1,0 +1,14 @@
+- name: 'cisco_ios: show etherchannel summary'
+  hosts: cisco_ios
+  gather_facts: false
+  serial: 1
+  tasks:
+  - name: Collect operational output
+    cisco.ios.ios_command:
+      commands:
+      - show etherchannel summary
+    register: result
+    changed_when: false
+  - name: Report collection status without exposing configuration
+    ansible.builtin.debug:
+      msg: Collection completed for {{ inventory_hostname }}

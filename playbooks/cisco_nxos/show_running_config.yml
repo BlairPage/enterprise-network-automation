@@ -1,0 +1,14 @@
+- name: 'cisco_nxos: show running-config'
+  hosts: cisco_nxos
+  gather_facts: false
+  serial: 1
+  tasks:
+  - name: Collect operational output
+    cisco.nxos.nxos_command:
+      commands:
+      - show running-config
+    register: result
+    changed_when: false
+  - name: Report collection status without exposing configuration
+    ansible.builtin.debug:
+      msg: Collection completed for {{ inventory_hostname }}

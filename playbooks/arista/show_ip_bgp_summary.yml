@@ -1,0 +1,14 @@
+- name: 'arista: show ip bgp summary'
+  hosts: arista
+  gather_facts: false
+  serial: 1
+  tasks:
+  - name: Collect operational output
+    arista.eos.eos_command:
+      commands:
+      - show ip bgp summary
+    register: result
+    changed_when: false
+  - name: Report collection status without exposing configuration
+    ansible.builtin.debug:
+      msg: Collection completed for {{ inventory_hostname }}
